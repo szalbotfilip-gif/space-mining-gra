@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Space Mining</title><meta name="description" content="Strategiczna gra w przeglądarce: stacja kosmiczna, sieć baz i rakiety.">
+<script type="importmap">{"imports":{"three":"./lib/three/build/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+<link rel="stylesheet" href="./src/gra/gra.css"><link rel="stylesheet" href="./src/kosmos/kosmos.css"></head><body>
+<canvas id="scena" aria-label="Mapa kosmosu"></canvas><div id="nazwy"></div><div id="cena" hidden></div><p id="czekaj" role="status">Buduję stację…</p>
+<div id="gora"><div id="zapasy" aria-label="Surowce"></div><button type="button" id="menu" data-act="menu" aria-label="Menu"></button></div>
+<div id="lewa"><section id="cel" aria-label="Cel"></section><div id="dymki" role="status"></div></div><p id="rada" role="status" hidden></p>
+<div id="okno" role="dialog" hidden></div><nav id="karty" aria-label="Rozbudowa"></nav>
+<aside id="radar" aria-label="Mapa"><canvas id="mapka" width="380" height="380"></canvas><div class="guziki"><button type="button" data-act="oddal" aria-label="Oddal"></button><button type="button" data-act="dom" aria-label="Wróć do stacji"></button><button type="button" data-act="zbliz" aria-label="Przybliż"></button></div></aside>
+<script type="module" src="./src/kosmos/gra.js"></script></body></html>

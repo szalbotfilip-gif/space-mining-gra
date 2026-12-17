@@ -1,0 +1,16 @@
+// Mapa: pola skał z głównymi surowcami, obłoki pyłu i dalekie duże planety.
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const SW = 150, TAU = Math.PI * 2;
+// pasma: od, do, pola skał, duże planety, obłoki
+const PASMA = [[40, 52, ['zelazo', 'krzem', 'miedz'], [], 1], [60, 78, ['zelazo', 'krzem', 'zelazo', 'miedz'], ['zloto', 'krzem', 'miedz'], 1], [88, 104, ['zelazo', 'miedz', 'krzem', 'zelazo'], ['tytan', 'zloto', 'krzem', 'tytan'], 2], [118, 136, ['zelazo', 'krzem', 'miedz', 'zelazo'], ['uran', 'tytan', 'uran', 'miedz'], 2]];
+const ZNANE = { krzem: 'Tryptyn', miedz: 'Plektrum', zloto: 'Krypton', tytan: 'Miranium', uran: 'Cepaliation' };
+export function mapa(seed) { const r = rng(seed), L = [], A = ['Kor', 'Vel', 'Tar', 'Oru', 'Zan', 'Ely', 'Bra', 'Quo', 'Sel', 'Nar', 'Ivo', 'Gal', 'Ryn', 'Osm', 'Dra', 'Hel'], B = ['don', 'ra', 'nis', 'vex', 'mar', 'lia', 'gon', 'ris', 'tea', 'bor', 'kan', 'uma'], uz = new Set(), zajete = [];
+  const nazwa = () => { let n; do n = A[r() * A.length | 0] + B[r() * B.length | 0]; while (uz.has(n)); uz.add(n); return n; };
+  const dodaj = (rodzaj, sur, x, y, R, n, zas) => L.push({ id: L.length, n, sur, x, y, R, d: Math.hypot(x, y), rodzaj, zas, seed: 3 + r() * 90, pierscien: rodzaj === 'duza' && r() < .5 });
+  const wolne = (x, y, R) => Math.hypot(x, y) < SW - R && !zajete.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] + R + 3), miejsce = (od, do_, R, k) => { for (let p = 0; p < 400; p++) { const a = (k ?? r() * TAU) + (r() - .5) * (k == null ? 0 : .7 + p / 130), d = od + (do_ - od) * r(), x = Math.cos(a) * d, y = Math.sin(a) * d; if (wolne(x, y, R)) { zajete.push([x, y, R]); return [x, y]; } } return null; };
+  // pole: gromada skał jednego surowca, ciasno obok siebie
+  const pole = (sur, m, ile, R, zas) => { if (!m) return; const n = nazwa(), K = []; for (let p = 0; p < 500 && K.length < ile; p++) { const a = r() * TAU, d = Math.sqrt(r()) * R, q = .75 + r() * .7, x = m[0] + Math.cos(a) * d, y = m[1] + Math.sin(a) * d; if (Math.hypot(x, y) < 16.5 + q || K.some(k => Math.hypot(k[0] - x, k[1] - y) < k[2] + q + 1.5)) continue; K.push([x, y, q]); dodaj('mala', sur, x, y, q, `${n} ${K.length}`, 50 * Math.round(zas * (.6 + q * .4) / 50)); } };
+  const k0 = -.35, start = (a, d, R) => { const q = [Math.cos(a) * d, Math.sin(a) * d]; zajete.push([...q, R]); return q; };
+  pole('zelazo', start(k0, 22, 5), 6, 5, 1400); const o = start(k0 + 2.5, 24, 4); dodaj('oblok', 'pyl', ...o, 3.4, 'Obłok ' + nazwa(), Infinity); pole('zelazo', start(k0 + 4.3, 36, 6), 7, 6, 1500);
+  for (const [a, b, P, D, ob] of PASMA) { const s0 = r() * TAU, n = P.length + D.length; [...P.map(x => [0, x]), ...D.map(x => [1, x])].sort(() => r() - .5).forEach(([duza, sur], i) => { const k = s0 + i / n * TAU; if (duza) { const R = 2.6 + r() * 1.3, m = miejsce(a, b, R + 1, k); if (!m) return; const zn = ZNANE[sur], nn = zn && !uz.has(zn) ? (uz.add(zn), zn) : nazwa(); dodaj('duza', sur, ...m, R, nn, Infinity); } else pole(sur, miejsce(a, b, 6, k), 6 + r() * 4 | 0, 6, 1300 + a * 14); }); for (let i = 0; i < ob; i++) { const m = miejsce(a, b, 5); if (m) dodaj('oblok', 'pyl', ...m, 3.2 + r() * 1.2, 'Obłok ' + nazwa(), Infinity); } }
+  return L; }
