@@ -50,3 +50,6 @@
 #nazwy .reszta.sz{width:62px;height:10px}#nazwy .lad{color:var(--soft);font-variant-numeric:tabular-nums}#nazwy .brakuje{display:flex;align-items:center;gap:2px;color:var(--amber);font-size:20px}#nazwy .pel{color:var(--bad)}#nazwy .pel .ico{width:22px;height:22px}
 #karty{transition:transform .25s cubic-bezier(.2,.8,.2,1)}body.stawiam #karty{transform:translateY(150px)}body.stawiam #karty [aria-pressed=true]{--dy:-34px}@media(max-width:900px){body.stawiam #karty{transform:translateY(118px)}}
 #cena{padding:6px 11px 7px;background:#0f1a31e6;border:2px solid #05080f;border-radius:7px;text-shadow:none}
+/* wejście do pokazu i powrót */
+#cel button{pointer-events:auto;margin-top:12px;font-size:15px;min-height:36px;padding:7px 14px}#czekaj{z-index:9}
+.zap b{white-space:nowrap}@media(min-width:901px){body.pokaz #zapasy{gap:4px 14px}body.pokaz .zap{gap:6px}body.pokaz .zap b{font-size:20px}}@media(min-width:901px) and (max-width:1180px){body.pokaz #zapasy{gap:4px 9px;padding-right:30px}body.pokaz .zap{gap:4px}body.pokaz .zap b{font-size:16px;min-width:0}body.pokaz .zap small{font-size:11.5px}body.pokaz .zap .rzecz{width:18px;height:18px}}

@@ -33,8 +33,8 @@ export function makePlanet(d, pal, { toon: rawToon, inkMat, rimMat }) {
   const sunW = { value: new THREE.Vector3(0, 0, 1) }, toon = (a, b) => rawToon(a, b, sunW);
   const C = h => ({ value: new THREE.Color(h) }), N = v => ({ value: v }), root = new THREE.Group(), r = rng(Math.round(d.seed * 10));
   const u = { uSun: N(new THREE.Vector3(0, 0, 1)), c0: C(d.c[0]), c1: C(d.c[1]), c2: C(d.c[2]), c3: C(d.c[3]), snow: C(d.snow), glow: C(d.glow || '#000'), ink: C(pal.ink), sh1: C(pal.sh1), sh2: C(pal.sh2), uFreq: N(new THREE.Vector3(...d.freq)), uCr: N(new THREE.Vector3(...d.crater)), uSeed: N(d.seed), uCap: N(d.cap || 2), uCanyon: N(d.canyon || 0), uVein: N(d.vein || 0), uPools: N(d.pools || 0), uPx: N(1), uHatch: N(30 + d.r * 22), uT: N(0), uDark: N(0) };
-  root.add(new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: FRAG })));
-  const rim = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), rimMat.clone()), extra = new THREE.Group(); root.add(rim, extra);
+  root.add(new THREE.Mesh(new THREE.SphereGeometry(1, d.seg || 96, (d.seg || 96) * 2 / 3), new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: FRAG })));
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(1, d.seg || 96, (d.seg || 96) * 2 / 3), rimMat.clone()), extra = new THREE.Group(); root.add(rim, extra);
   const dir = () => { const y = (r() - .5) * 1.8, a = r() * 6.283, q = Math.sqrt(1 - y * y); return new THREE.Vector3(q * Math.cos(a), y, q * Math.sin(a)); };
   const both = (geo, mat, list, fat) => { extra.add(scatter(geo, mat, list.map(q => q.m), null, false), scatter(geo, inkMat, list.map(q => q.m.clone().scale(new THREE.Vector3(1 + fat / q.s, 1 + fat / q.h, 1 + fat / q.s))), null, false)); };
   const hot = (a, b, k) => { const m = toon(a, b); if (k) { m.uniforms.a.value.multiplyScalar(1 + k); m.uniforms.b.value.multiplyScalar(1 + k * .5); } return m; };
